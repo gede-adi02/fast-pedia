@@ -2,6 +2,10 @@
 
 @section('body')
 <div class="min-h-screen grid lg:grid-cols-12">
+    <div class="fixed top-4 right-4 z-30">
+        <x-theme-toggle compact />
+    </div>
+
     <aside class="bg-cobalt text-white lg:col-span-5 px-8 py-10 lg:px-12 lg:py-14 flex flex-col justify-between">
         <div>
             <a href="{{ route('home') }}" class="inline-flex items-center gap-3 text-white">

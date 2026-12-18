@@ -31,8 +31,9 @@
                 </nav>
             </div>
 
-            <div class="hidden md:flex items-center gap-4 shrink-0">
-                <span class="text-sm text-graphite">{{ $userLogin?->nama_lengkap ?? 'Pengguna' }}</span>
+            <div class="hidden md:flex items-center gap-3 shrink-0">
+                <x-theme-toggle />
+                <span class="text-sm text-graphite truncate max-w-40">{{ $userLogin?->nama_lengkap ?? 'Pengguna' }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="px-3 py-1.5 text-sm font-medium text-ink border border-rule rounded-md hover:bg-paper cursor-pointer">
@@ -41,11 +42,14 @@
                 </form>
             </div>
 
-            <button type="button" id="user-menu-toggle" class="md:hidden p-2 -mr-2 text-graphite hover:text-ink rounded-md" aria-label="Toggle menu" aria-expanded="false" aria-controls="user-mobile-menu">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
-                </svg>
-            </button>
+            <div class="flex items-center gap-2 md:hidden shrink-0">
+                <x-theme-toggle compact />
+                <button type="button" id="user-menu-toggle" class="p-2 -mr-2 text-graphite hover:text-ink rounded-md" aria-label="Toggle menu" aria-expanded="false" aria-controls="user-mobile-menu">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
         </div>
 
         <div id="user-mobile-menu" class="hidden md:hidden border-t border-rule bg-sheet px-4 py-3 space-y-1">

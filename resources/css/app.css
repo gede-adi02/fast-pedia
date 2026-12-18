@@ -4,6 +4,7 @@
 @source "../../storage/framework/views/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
     --color-paper: #F6F8FA;
@@ -42,5 +43,67 @@
             transition-duration: 0.01ms !important;
             scroll-behavior: auto !important;
         }
+    }
+}
+
+html.dark {
+    color-scheme: dark;
+    --color-paper: #12161E;
+    --color-sheet: #1A202B;
+    --color-ink: #E6EAF0;
+    --color-graphite: #A3AEBE;
+    --color-rule: #2B3445;
+    --color-cobalt: #1D568B;
+    --color-cobalt-tint: #1B2C42;
+    --color-teal: #1B6B5C;
+    --color-teal-tint: #152D29;
+    --color-crimson: #9E2F3A;
+    --color-crimson-tint: #351B20;
+}
+
+html.dark dialog::backdrop {
+    background-color: rgba(7, 10, 16, 0.72);
+}
+
+html.dark ::selection {
+    background-color: #1D568B;
+    color: #FFFFFF;
+}
+
+@layer utilities {
+    html.dark .text-cobalt {
+        color: #84BCEB;
+    }
+
+    html.dark .hover\:text-cobalt:hover {
+        color: #A8D2F5;
+    }
+
+    html.dark .text-teal {
+        color: #5ED1B6;
+    }
+
+    html.dark .hover\:text-teal:hover {
+        color: #84E0CA;
+    }
+
+    html.dark .text-crimson {
+        color: #F28B96;
+    }
+
+    html.dark .hover\:text-crimson:hover {
+        color: #F7AEB6;
+    }
+
+    html.dark .border-cobalt {
+        border-color: #5C9FD6;
+    }
+
+    html.dark .focus\:border-cobalt:focus {
+        border-color: #84BCEB;
+    }
+
+    html.dark .focus\:ring-cobalt:focus {
+        --tw-ring-color: #84BCEB;
     }
 }

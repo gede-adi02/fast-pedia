@@ -13,7 +13,7 @@
 @endphp
 
 <div class="min-h-screen flex bg-paper">
-    <div id="admin-backdrop" class="fixed inset-0 bg-ink/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+    <div id="admin-backdrop" class="fixed inset-0 bg-ink/40 dark:bg-black/65 z-30 hidden lg:hidden" aria-hidden="true"></div>
 
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-60 bg-sheet border-r border-rule flex flex-col transform -translate-x-full transition-transform duration-150 lg:static lg:translate-x-0">
         <div class="h-16 px-6 flex items-center justify-between border-b border-rule">
@@ -67,8 +67,14 @@
                 </button>
                 <h1 class="text-lg font-semibold text-ink truncate">@yield('page_title', 'Dashboard')</h1>
             </div>
-            <div class="hidden sm:flex items-center gap-4 text-sm text-graphite shrink-0">
-                <span>Panel pengelola</span>
+            <div class="flex items-center gap-3 shrink-0">
+                <span class="hidden sm:inline text-sm text-graphite">Panel pengelola</span>
+                <div class="hidden sm:block">
+                    <x-theme-toggle />
+                </div>
+                <div class="sm:hidden">
+                    <x-theme-toggle compact />
+                </div>
             </div>
         </header>
 
@@ -81,7 +87,7 @@
     </div>
 </div>
 
-<dialog id="confirm-delete-dialog" class="m-auto w-full max-w-md p-0 rounded-lg border border-rule bg-sheet text-ink backdrop:bg-ink/40">
+<dialog id="confirm-delete-dialog" class="m-auto w-full max-w-md p-0 rounded-lg border border-rule bg-sheet text-ink backdrop:bg-ink/40 dark:backdrop:bg-black/70">
     <div class="p-6">
         <h2 id="confirm-delete-title" class="text-base font-semibold text-ink">Konfirmasi hapus</h2>
         <p id="confirm-delete-message" class="mt-2 text-sm leading-relaxed text-graphite">
