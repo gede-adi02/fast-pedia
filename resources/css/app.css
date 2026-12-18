@@ -1,8 +1,46 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@source '../views';
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-paper: #F6F8FA;
+    --color-sheet: #FFFFFF;
+    --color-ink: #12202E;
+    --color-graphite: #4F6070;
+    --color-cobalt: #1B4965;
+    --color-cobalt-dark: #14384E;
+    --color-cobalt-tint: #EBF1F5;
+    --color-teal-ok: #1E7A74;
+    --color-teal-tint: #E9F4F3;
+    --color-crimson: #A63232;
+    --color-crimson-tint: #FBEFEF;
+    --color-rule: #D5DDE5;
+
+    --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-serif: "IBM Plex Serif", ui-serif, Georgia, serif;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-cobalt);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
 }
