@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -25,7 +26,7 @@ class FileStorage
         $extension = strtolower($file->guessExtension() ?: $file->getClientOriginalExtension() ?: 'pdf');
         $fileName = Str::uuid()->toString() . '.' . $extension;
 
-        $path = Storage::disk($this->disk)->putFileAs($this->basePath, $file, $fileName);
+        $path = $this->storage()->putFileAs($this->basePath, $file, $fileName);
 
         if ($path === false) {
             throw new RuntimeException('Gagal menyimpan file dokumen.');
@@ -38,11 +39,17 @@ class FileStorage
     {
         $normalized = $this->normalizePath($pathFile);
 
-        if ($normalized === null || ! Storage::disk($this->disk)->exists($normalized)) {
+        if ($normalized === null) {
             return false;
         }
 
-        return Storage::disk($this->disk)->delete($normalized);
+        $storage = $this->storage();
+
+        if (! $storage->exists($normalized)) {
+            return false;
+        }
+
+        return $storage->delete($normalized);
     }
 
     public function cekFile(?string $pathFile): bool
@@ -53,14 +60,20 @@ class FileStorage
             return false;
         }
 
-        return Storage::disk($this->disk)->exists($normalized);
+        return $this->storage()->exists($normalized);
     }
 
     public function ambilFile(?string $pathFile, ?string $namaUnduhan = null): ?StreamedResponse
     {
         $normalized = $this->normalizePath($pathFile);
 
-        if ($normalized === null || ! Storage::disk($this->disk)->exists($normalized)) {
+        if ($normalized === null) {
+            return null;
+        }
+
+        $storage = $this->storage();
+
+        if (! $storage->exists($normalized)) {
             return null;
         }
 
@@ -73,11 +86,22 @@ class FileStorage
             ? $baseName . '.' . $extension
             : basename($normalized);
 
-        return Storage::disk($this->disk)->download(
+        return $storage->download(
             $normalized,
             $downloadName,
             ['Content-Type' => 'application/pdf']
         );
+    }
+
+    private function storage(): FilesystemAdapter
+    {
+        $disk = Storage::disk($this->disk);
+
+        if (! $disk instanceof FilesystemAdapter) {
+            throw new RuntimeException('Disk penyimpanan tidak mendukung operasi ini.');
+        }
+
+        return $disk;
     }
 
     private function normalizePath(?string $pathFile): ?string
