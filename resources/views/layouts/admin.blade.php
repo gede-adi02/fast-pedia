@@ -18,12 +18,9 @@
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-60 bg-sheet border-r border-rule flex flex-col transform -translate-x-full transition-transform duration-150 lg:static lg:translate-x-0">
         <div class="h-16 px-6 flex items-center justify-between border-b border-rule">
             <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2.5 text-ink">
-                <svg class="w-6 h-6 text-cobalt shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect x="4" y="5" width="7" height="22" rx="1" stroke="currentColor" stroke-width="2"/>
-                    <rect x="13" y="8" width="6" height="19" rx="1" stroke="currentColor" stroke-width="2"/>
-                    <path d="M21 7L27 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="2" y1="27" x2="30" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cobalt p-1.5">
+                    <img src="{{ asset('images/logo-fast.png') }}" alt="Logo Fakultas Sains dan Teknologi" class="h-full w-full object-contain">
+                </span>
                 <span class="font-serif text-xl font-semibold">FASTpedia</span>
             </a>
             <button type="button" id="admin-sidebar-close" class="lg:hidden p-1.5 text-graphite hover:text-ink rounded-md" aria-label="Tutup menu">

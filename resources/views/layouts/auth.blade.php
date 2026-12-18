@@ -9,12 +9,7 @@
     <aside class="bg-cobalt text-white lg:col-span-5 px-8 py-10 lg:px-12 lg:py-14 flex flex-col justify-between">
         <div>
             <a href="{{ route('home') }}" class="inline-flex items-center gap-3 text-white">
-                <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <rect x="4" y="5" width="7" height="22" rx="1" stroke="currentColor" stroke-width="1.8"/>
-                    <rect x="13" y="8" width="6" height="19" rx="1" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M21 7L27 25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    <line x1="2" y1="27" x2="30" y2="27" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
+                <img src="{{ asset('images/logo-fast.png') }}" alt="Logo Fakultas Sains dan Teknologi" class="h-11 w-auto shrink-0 object-contain">
                 <span class="font-serif text-2xl font-semibold tracking-tight">FASTpedia</span>
             </a>
         </div>
