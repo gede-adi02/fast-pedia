@@ -20,25 +20,34 @@
 
         <div>
             <label for="judul" class="block text-sm font-medium text-ink mb-1.5">Judul buku</label>
-            <input type="text" id="judul" name="judul" value="{{ old('judul') }}" required maxlength="200" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            <input type="text" id="judul" name="judul" value="{{ old('judul') }}" required maxlength="200" aria-invalid="{{ $errors->has('judul') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('judul') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('judul')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
             <div>
                 <label for="penulis" class="block text-sm font-medium text-ink mb-1.5">Penulis</label>
-                <input type="text" id="penulis" name="penulis" value="{{ old('penulis') }}" required maxlength="150" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                <input type="text" id="penulis" name="penulis" value="{{ old('penulis') }}" required maxlength="150" aria-invalid="{{ $errors->has('penulis') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('penulis') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                @error('penulis')
+                    <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="penerbit" class="block text-sm font-medium text-ink mb-1.5">Penerbit</label>
-                <input type="text" id="penerbit" name="penerbit" value="{{ old('penerbit') }}" required maxlength="150" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                <input type="text" id="penerbit" name="penerbit" value="{{ old('penerbit') }}" required maxlength="150" aria-invalid="{{ $errors->has('penerbit') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('penerbit') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                @error('penerbit')
+                    <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+                @enderror
             </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
             <div>
                 <label for="id_kategori" class="block text-sm font-medium text-ink mb-1.5">Kategori</label>
-                <select id="id_kategori" name="id_kategori" required class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                <select id="id_kategori" name="id_kategori" required aria-invalid="{{ $errors->has('id_kategori') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('id_kategori') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
                     <option value="">Pilih kategori</option>
                     @foreach ($daftarKategori as $kategori)
                         <option value="{{ $kategori->id_kategori }}" @selected((string) old('id_kategori') === (string) $kategori->id_kategori)>
@@ -46,17 +55,26 @@
                         </option>
                     @endforeach
                 </select>
+                @error('id_kategori')
+                    <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="tahun_terbit" class="block text-sm font-medium text-ink mb-1.5">Tahun terbit</label>
-                <input type="number" id="tahun_terbit" name="tahun_terbit" value="{{ old('tahun_terbit', date('Y')) }}" required min="1000" max="{{ (int) date('Y') + 1 }}" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink tabular-nums focus:border-cobalt focus:outline-none">
+                <input type="number" id="tahun_terbit" name="tahun_terbit" value="{{ old('tahun_terbit', date('Y')) }}" required min="1000" max="{{ (int) date('Y') + 1 }}" aria-invalid="{{ $errors->has('tahun_terbit') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('tahun_terbit') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink tabular-nums focus:border-cobalt focus:outline-none">
+                @error('tahun_terbit')
+                    <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+                @enderror
             </div>
         </div>
 
         <div>
             <label for="deskripsi" class="block text-sm font-medium text-ink mb-1.5">Deskripsi (opsional)</label>
-            <textarea id="deskripsi" name="deskripsi" rows="4" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi') }}</textarea>
+            <textarea id="deskripsi" name="deskripsi" rows="4" aria-invalid="{{ $errors->has('deskripsi') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('deskripsi') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi') }}</textarea>
+            @error('deskripsi')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
@@ -66,7 +84,11 @@
                    name="file_dokumen"
                    accept="application/pdf,.pdf"
                    required
+                   aria-invalid="{{ $errors->has('file_dokumen') ? 'true' : 'false' }}"
                    class="block w-full text-sm text-graphite file:mr-4 file:rounded-md file:border file:border-rule file:bg-paper file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-cobalt-tint cursor-pointer">
+            @error('file_dokumen')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
             <p class="mt-1.5 text-xs text-graphite">Hanya format PDF, ukuran maksimal 20 MB.</p>
         </div>
 

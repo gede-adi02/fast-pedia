@@ -61,6 +61,12 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($daftarUser->hasPages())
+            <div class="px-6 py-4 border-t border-rule">
+                {{ $daftarUser->links() }}
+            </div>
+        @endif
     @endif
 </div>
 @endsection

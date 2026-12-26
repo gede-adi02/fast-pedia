@@ -13,23 +13,35 @@
 
         <div>
             <label for="nama_lengkap" class="block text-sm font-medium text-ink mb-1.5">Nama lengkap</label>
-            <input type="text" id="nama_lengkap" name="nama_lengkap" value="{{ old('nama_lengkap') }}" required maxlength="100" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            <input type="text" id="nama_lengkap" name="nama_lengkap" value="{{ old('nama_lengkap') }}" required maxlength="100" aria-invalid="{{ $errors->has('nama_lengkap') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('nama_lengkap') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('nama_lengkap')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
             <label for="username" class="block text-sm font-medium text-ink mb-1.5">Username</label>
-            <input type="text" id="username" name="username" value="{{ old('username') }}" required minlength="4" maxlength="50" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            <input type="text" id="username" name="username" value="{{ old('username') }}" required minlength="4" maxlength="50" aria-invalid="{{ $errors->has('username') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('username') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('username')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="grid sm:grid-cols-2 gap-4">
             <div>
                 <label for="password" class="block text-sm font-medium text-ink mb-1.5">Password</label>
-                <input type="password" id="password" name="password" required minlength="8" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                <input type="password" id="password" name="password" required minlength="8" aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('password') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                @error('password')
+                    <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+                @enderror
             </div>
 
             <div>
                 <label for="password_confirmation" class="block text-sm font-medium text-ink mb-1.5">Konfirmasi password</label>
-                <input type="password" id="password_confirmation" name="password_confirmation" required minlength="8" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                <input type="password" id="password_confirmation" name="password_confirmation" required minlength="8" aria-invalid="{{ $errors->has('password_confirmation') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('password_confirmation') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                @error('password_confirmation')
+                    <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+                @enderror
             </div>
         </div>
 

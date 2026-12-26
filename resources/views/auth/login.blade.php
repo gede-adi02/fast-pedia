@@ -23,7 +23,11 @@
                    required
                    autofocus
                    autocomplete="username"
-                   class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none">
+                   aria-invalid="{{ $errors->has('username') ? 'true' : 'false' }}"
+                   class="w-full rounded-md border {{ $errors->has('username') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none">
+            @error('username')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
@@ -33,7 +37,11 @@
                    name="password"
                    required
                    autocomplete="current-password"
-                   class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none">
+                   aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
+                   class="w-full rounded-md border {{ $errors->has('password') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none">
+            @error('password')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <button type="submit" class="w-full mt-2 rounded-md bg-cobalt px-4 py-2.5 text-sm font-medium text-white hover:bg-cobalt-dark cursor-pointer">

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -38,6 +39,14 @@ class KategoriModel extends Model
         return static::query()
             ->orderBy('nama_kategori')
             ->get();
+    }
+
+    public static function paginateKategori(int $perPage = 15): LengthAwarePaginator
+    {
+        return static::query()
+            ->withCount('buku')
+            ->orderBy('nama_kategori')
+            ->paginate($perPage);
     }
 
     public static function insertKategori(array $data): bool

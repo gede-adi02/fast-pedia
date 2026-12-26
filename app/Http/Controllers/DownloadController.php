@@ -15,7 +15,9 @@ class DownloadController extends Controller
 
     public function download(int $idBuku): StreamedResponse|RedirectResponse
     {
-        $buku = BukuModel::getBukuById($idBuku);
+        $buku = BukuModel::query()
+            ->select(['id_buku', 'judul', 'file_dokumen'])
+            ->find($idBuku);
 
         if ($buku === null) {
             return redirect()
@@ -23,7 +25,13 @@ class DownloadController extends Controller
                 ->with('error', 'Data buku tidak ditemukan.');
         }
 
-        $response = $this->prosesDownload($idBuku, $buku->judul);
+        if (! $this->cekKeberadaanFile($buku->file_dokumen)) {
+            return redirect()
+                ->route('user.katalog.show', $idBuku)
+                ->with('error', 'File dokumen tidak ditemukan.');
+        }
+
+        $response = $this->fileStorage->ambilFile($buku->file_dokumen, $buku->judul);
 
         if ($response === null) {
             return redirect()

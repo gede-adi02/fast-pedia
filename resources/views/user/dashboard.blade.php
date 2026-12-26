@@ -15,6 +15,7 @@
         <form method="GET" action="{{ route('user.katalog.index') }}" class="mt-6 flex flex-col sm:flex-row gap-3">
             <input type="search"
                    name="q"
+                   aria-label="Cari judul, penulis, atau penerbit"
                    placeholder="Cari judul, penulis, atau penerbit"
                    class="flex-1 rounded-md border border-rule bg-sheet px-4 py-2.5 text-sm text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none">
             <button type="submit" class="px-5 py-2.5 text-sm font-medium text-white bg-cobalt rounded-md hover:bg-cobalt-dark cursor-pointer shrink-0">

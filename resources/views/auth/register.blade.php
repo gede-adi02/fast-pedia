@@ -22,7 +22,11 @@
                    value="{{ old('nama_lengkap') }}"
                    required
                    maxlength="100"
-                   class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                   aria-invalid="{{ $errors->has('nama_lengkap') ? 'true' : 'false' }}"
+                   class="w-full rounded-md border {{ $errors->has('nama_lengkap') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('nama_lengkap')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
@@ -35,7 +39,11 @@
                    minlength="4"
                    maxlength="50"
                    autocomplete="username"
-                   class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                   aria-invalid="{{ $errors->has('username') ? 'true' : 'false' }}"
+                   class="w-full rounded-md border {{ $errors->has('username') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('username')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
             <p class="mt-1 text-xs text-graphite">Minimal 4 karakter (huruf, angka, garis bawah, atau tanda hubung).</p>
         </div>
 
@@ -48,7 +56,11 @@
                    required
                    maxlength="100"
                    autocomplete="email"
-                   class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                   aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
+                   class="w-full rounded-md border {{ $errors->has('email') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('email')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
@@ -59,7 +71,11 @@
                    required
                    minlength="8"
                    autocomplete="new-password"
-                   class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                   aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
+                   class="w-full rounded-md border {{ $errors->has('password') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('password')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
             <p class="mt-1 text-xs text-graphite">Minimal 8 karakter.</p>
         </div>
 
@@ -71,7 +87,11 @@
                    required
                    minlength="8"
                    autocomplete="new-password"
-                   class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+                   aria-invalid="{{ $errors->has('password_confirmation') ? 'true' : 'false' }}"
+                   class="w-full rounded-md border {{ $errors->has('password_confirmation') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('password_confirmation')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <button type="submit" class="w-full mt-2 rounded-md bg-cobalt px-4 py-2.5 text-sm font-medium text-white hover:bg-cobalt-dark cursor-pointer">

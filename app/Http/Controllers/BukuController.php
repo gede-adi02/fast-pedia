@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use Illuminate\Validation\Rule;
@@ -30,7 +31,7 @@ class BukuController extends Controller
 
     public function index(): View
     {
-        $daftarBuku = $this->getDaftarBuku();
+        $daftarBuku = BukuModel::paginateBuku(15);
 
         return view('admin.buku.index', compact('daftarBuku'));
     }
@@ -104,7 +105,9 @@ class BukuController extends Controller
 
     public function update(Request $request, int $idBuku): RedirectResponse
     {
-        if ($this->getDetailBuku($idBuku) === null) {
+        $buku = BukuModel::query()->find($idBuku);
+
+        if ($buku === null) {
             return redirect()
                 ->route('admin.buku.index')
                 ->with('error', 'Data buku tidak ditemukan.');
@@ -127,7 +130,7 @@ class BukuController extends Controller
                 ->withInput();
         }
 
-        if (! $this->ubahBuku($idBuku, $data, $file)) {
+        if (! $this->ubahBuku($idBuku, $data, $file, $buku)) {
             return back()
                 ->withInput()
                 ->with('error', 'Gagal memperbarui data buku.');
@@ -197,7 +200,9 @@ class BukuController extends Controller
 
         try {
             $pathFile = $this->fileStorage->simpanFile($file);
-        } catch (Throwable) {
+        } catch (Throwable $exception) {
+            report($exception);
+
             return false;
         }
 
@@ -214,8 +219,9 @@ class BukuController extends Controller
         ];
 
         try {
-            $inserted = BukuModel::insertBuku($payload);
-        } catch (Throwable) {
+            $inserted = DB::transaction(fn (): bool => BukuModel::insertBuku($payload));
+        } catch (Throwable $exception) {
+            report($exception);
             $this->fileStorage->hapusFile($pathFile);
 
             return false;
@@ -240,9 +246,11 @@ class BukuController extends Controller
         return BukuModel::getBukuById($idBuku);
     }
 
-    public function ubahBuku(int $idBuku, array $data, ?UploadedFile $file = null): bool
+    public function ubahBuku(int $idBuku, array $data, ?UploadedFile $file = null, ?BukuModel $buku = null): bool
     {
-        if (BukuModel::getBukuById($idBuku) === null) {
+        $buku ??= BukuModel::query()->find($idBuku);
+
+        if ($buku === null) {
             return false;
         }
 
@@ -265,11 +273,13 @@ class BukuController extends Controller
                 return false;
             }
 
-            $pathLama = BukuModel::getLokasiFile($idBuku);
+            $pathLama = $buku->file_dokumen;
 
             try {
                 $pathBaru = $this->fileStorage->simpanFile($file);
-            } catch (Throwable) {
+            } catch (Throwable $exception) {
+                report($exception);
+
                 return false;
             }
 
@@ -278,8 +288,9 @@ class BukuController extends Controller
         }
 
         try {
-            $updated = BukuModel::updateBuku($idBuku, $payload);
-        } catch (Throwable) {
+            $updated = DB::transaction(fn (): bool => BukuModel::updateBuku($idBuku, $payload));
+        } catch (Throwable $exception) {
+            report($exception);
             if ($pathBaru !== null) {
                 $this->fileStorage->hapusFile($pathBaru);
             }
@@ -307,8 +318,10 @@ class BukuController extends Controller
         $pathFile = BukuModel::getLokasiFile($idBuku);
 
         try {
-            $deleted = BukuModel::deleteBuku($idBuku);
-        } catch (Throwable) {
+            $deleted = DB::transaction(fn (): bool => BukuModel::deleteBuku($idBuku));
+        } catch (Throwable $exception) {
+            report($exception);
+
             return false;
         }
 

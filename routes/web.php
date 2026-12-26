@@ -25,9 +25,9 @@ Route::get('/', function () {
 
 Route::middleware('guest.pengguna')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.proses');
     Route::get('/register', [RegistrasiController::class, 'showRegister'])->name('register');
-    Route::post('/register', [RegistrasiController::class, 'register'])->name('register.proses');
+    Route::post('/register', [RegistrasiController::class, 'register'])->middleware('throttle:10,1')->name('register.proses');
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

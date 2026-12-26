@@ -44,7 +44,7 @@
                                     Ubah
                                 </a>
                                 @if ($kategori->buku_count > 0)
-                                    <span class="text-graphite/60 cursor-not-allowed" title="Kategori masih digunakan oleh data buku">Hapus</span>
+                                    <button type="button" disabled aria-disabled="true" class="text-graphite/60 cursor-not-allowed" title="Kategori masih digunakan oleh data buku">Hapus</button>
                                 @else
                                     <form method="POST"
                                           action="{{ route('admin.kategori.destroy', $kategori->id_kategori) }}"
@@ -65,6 +65,12 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($daftarKategori->hasPages())
+            <div class="px-6 py-4 border-t border-rule">
+                {{ $daftarKategori->links() }}
+            </div>
+        @endif
     @endif
 </div>
 @endsection

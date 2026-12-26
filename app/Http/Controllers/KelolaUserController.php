@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class KelolaUserController extends Controller
@@ -24,7 +24,7 @@ class KelolaUserController extends Controller
 
     public function index(): View
     {
-        $daftarUser = $this->getDaftarUser();
+        $daftarUser = UserModel::paginateUser(15);
 
         return view('admin.users.index', compact('daftarUser'));
     }
@@ -54,7 +54,8 @@ class KelolaUserController extends Controller
 
         try {
             $berhasil = $this->tambahUser($data);
-        } catch (QueryException) {
+        } catch (QueryException $exception) {
+            report($exception);
             $berhasil = false;
         }
 
@@ -108,7 +109,8 @@ class KelolaUserController extends Controller
 
         try {
             $berhasil = $this->ubahUser($idUser, $data);
-        } catch (QueryException) {
+        } catch (QueryException $exception) {
+            report($exception);
             $berhasil = false;
         }
 
@@ -155,8 +157,8 @@ class KelolaUserController extends Controller
     public function validasiDataUser(array $data, bool $isUpdate = false): bool
     {
         $passwordRule = $isUpdate
-            ? ['nullable', 'string', 'min:8', 'max:255', 'confirmed']
-            : ['required', 'string', 'min:8', 'max:255', 'confirmed'];
+            ? ['nullable', 'string', 'min:8', 'max:255', 'confirmed', Password::defaults()]
+            : ['required', 'string', 'min:8', 'max:255', 'confirmed', Password::defaults()];
 
         $validator = Validator::make($data, [
             'nama_lengkap' => ['required', 'string', 'max:100'],
@@ -176,7 +178,7 @@ class KelolaUserController extends Controller
             'nama_lengkap' => trim((string) $data['nama_lengkap']),
             'username' => trim((string) $data['username']),
             'email' => strtolower(trim((string) $data['email'])),
-            'password_hash' => Hash::make((string) $data['password']),
+            'password_hash' => (string) $data['password'],
         ]);
     }
 
@@ -189,7 +191,7 @@ class KelolaUserController extends Controller
         ];
 
         if (! empty($data['password'])) {
-            $payload['password_hash'] = Hash::make((string) $data['password']);
+            $payload['password_hash'] = (string) $data['password'];
         }
 
         return UserModel::updateUser($idUser, $payload);

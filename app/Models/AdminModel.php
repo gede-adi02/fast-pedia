@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -27,6 +28,13 @@ class AdminModel extends PenggunaModel
         return static::query()
             ->orderBy('nama_lengkap')
             ->get();
+    }
+
+    public static function paginateAdmin(int $perPage = 15): LengthAwarePaginator
+    {
+        return static::query()
+            ->orderBy('nama_lengkap')
+            ->paginate($perPage);
     }
 
     public static function getAdminById(int $id): ?static

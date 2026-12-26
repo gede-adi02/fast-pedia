@@ -20,17 +20,7 @@ class KatalogController extends Controller
             ? (int) $rawKategori
             : null;
 
-        if ($kataKunci !== '' && $idKategori !== null) {
-            $daftarBuku = $this->cariBuku($kataKunci)
-                ->where('id_kategori', $idKategori)
-                ->values();
-        } elseif ($kataKunci !== '') {
-            $daftarBuku = $this->cariBuku($kataKunci);
-        } elseif ($idKategori !== null) {
-            $daftarBuku = $this->filterBukuByKategori($idKategori);
-        } else {
-            $daftarBuku = $this->getDaftarKatalog();
-        }
+        $daftarBuku = BukuModel::paginateBuku(12, $kataKunci, $idKategori)->withQueryString();
 
         $daftarKategori = KategoriModel::getAllKategori();
         $pesanKosong = $daftarBuku->isEmpty() ? 'Data buku tidak ditemukan.' : null;
@@ -54,8 +44,8 @@ class KatalogController extends Controller
         return BukuModel::getBukuByKategori($idKategori);
     }
 
-    public function cariBuku(string $kataKunci): Collection
+    public function cariBuku(string $kataKunci, ?int $idKategori = null): Collection
     {
-        return BukuModel::searchBuku($kataKunci);
+        return BukuModel::searchBuku($kataKunci, $idKategori);
     }
 }

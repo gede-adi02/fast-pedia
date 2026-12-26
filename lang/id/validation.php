@@ -1,0 +1,51 @@
+<?php
+
+return [
+    'alpha_dash' => 'Kolom :attribute hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'digits' => 'Kolom :attribute harus terdiri dari :digits digit.',
+    'email' => 'Kolom :attribute harus berupa alamat email yang valid.',
+    'exists' => 'Pilihan :attribute tidak valid.',
+    'file' => 'Kolom :attribute harus berupa file.',
+    'integer' => 'Kolom :attribute harus berupa bilangan bulat.',
+    'max' => [
+        'file' => 'Ukuran :attribute tidak boleh lebih dari :max KB.',
+        'numeric' => 'Nilai :attribute tidak boleh lebih dari :max.',
+        'string' => 'Kolom :attribute tidak boleh lebih dari :max karakter.',
+    ],
+    'mimes' => 'Kolom :attribute harus berupa file bertipe: :values.',
+    'mimetypes' => 'Kolom :attribute harus berupa file bertipe: :values.',
+    'min' => [
+        'file' => 'Ukuran :attribute minimal :min KB.',
+        'numeric' => 'Nilai :attribute minimal :min.',
+        'string' => 'Kolom :attribute minimal :min karakter.',
+    ],
+    'numeric' => 'Kolom :attribute harus berupa angka.',
+    'password' => [
+        'letters' => 'Kolom :attribute harus mengandung minimal satu huruf.',
+        'mixed' => 'Kolom :attribute harus mengandung minimal satu huruf besar dan satu huruf kecil.',
+        'numbers' => 'Kolom :attribute harus mengandung minimal satu angka.',
+        'symbols' => 'Kolom :attribute harus mengandung minimal satu simbol.',
+        'uncompromised' => 'Kolom :attribute yang dimasukkan pernah bocor di data publik. Silakan gunakan :attribute lain.',
+    ],
+    'required' => 'Kolom :attribute wajib diisi.',
+    'string' => 'Kolom :attribute harus berupa teks.',
+    'unique' => ':attribute sudah digunakan.',
+    'uploaded' => ':attribute gagal diunggah.',
+
+    'attributes' => [
+        'nama_lengkap' => 'nama lengkap',
+        'username' => 'username',
+        'email' => 'email',
+        'password' => 'password',
+        'password_confirmation' => 'konfirmasi password',
+        'nama_kategori' => 'nama kategori',
+        'id_kategori' => 'kategori',
+        'judul' => 'judul buku',
+        'penulis' => 'penulis',
+        'penerbit' => 'penerbit',
+        'tahun_terbit' => 'tahun terbit',
+        'deskripsi' => 'deskripsi',
+        'file_dokumen' => 'dokumen PDF',
+    ],
+];

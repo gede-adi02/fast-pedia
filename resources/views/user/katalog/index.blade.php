@@ -8,7 +8,7 @@
         <h1 class="font-serif text-3xl font-medium text-ink">Katalog buku</h1>
         <p class="mt-1 text-sm text-graphite">
             @if ($kataKunci !== '' || $idKategori !== null)
-                Menampilkan <span class="font-medium text-ink tabular-nums">{{ $daftarBuku->count() }}</span> hasil sesuai pencarian Anda.
+                Menampilkan <span class="font-medium text-ink tabular-nums">{{ $daftarBuku->total() }}</span> hasil sesuai pencarian Anda.
             @else
                 Telusuri seluruh koleksi digital perpustakaan.
             @endif
@@ -22,6 +22,7 @@
         <input type="search"
                name="q"
                value="{{ $kataKunci }}"
+               aria-label="Cari judul atau penulis"
                placeholder="Cari judul atau penulis"
                class="flex-1 md:w-72 rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink placeholder:text-graphite/60 focus:border-cobalt focus:outline-none">
         <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-cobalt rounded-md hover:bg-cobalt-dark cursor-pointer shrink-0">
@@ -76,6 +77,12 @@
                     </a>
                 @endforeach
             </div>
+
+            @if ($daftarBuku->hasPages())
+                <div class="mt-8">
+                    {{ $daftarBuku->links() }}
+                </div>
+            @endif
         @endif
     </div>
 </div>

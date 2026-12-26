@@ -70,6 +70,12 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($daftarBuku->hasPages())
+            <div class="px-6 py-4 border-t border-rule">
+                {{ $daftarBuku->links() }}
+            </div>
+        @endif
     @endif
 </div>
 @endsection

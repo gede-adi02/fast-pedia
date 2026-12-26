@@ -9,9 +9,9 @@ use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class KelolaAdminController extends Controller
@@ -25,7 +25,7 @@ class KelolaAdminController extends Controller
 
     public function index(): View
     {
-        $daftarAdmin = $this->getDaftarAdmin();
+        $daftarAdmin = AdminModel::paginateAdmin(15);
         $idAdminLogin = (int) Auth::guard('admin')->id();
 
         return view('admin.admins.index', compact('daftarAdmin', 'idAdminLogin'));
@@ -54,7 +54,8 @@ class KelolaAdminController extends Controller
 
         try {
             $berhasil = $this->tambahAdmin($data);
-        } catch (QueryException) {
+        } catch (QueryException $exception) {
+            report($exception);
             $berhasil = false;
         }
 
@@ -106,7 +107,8 @@ class KelolaAdminController extends Controller
 
         try {
             $berhasil = $this->ubahAdmin($idAdmin, $data);
-        } catch (QueryException) {
+        } catch (QueryException $exception) {
+            report($exception);
             $berhasil = false;
         }
 
@@ -161,8 +163,8 @@ class KelolaAdminController extends Controller
     public function validasiDataAdmin(array $data, bool $isUpdate = false): bool
     {
         $passwordRule = $isUpdate
-            ? ['nullable', 'string', 'min:8', 'max:255', 'confirmed']
-            : ['required', 'string', 'min:8', 'max:255', 'confirmed'];
+            ? ['nullable', 'string', 'min:8', 'max:255', 'confirmed', Password::defaults()]
+            : ['required', 'string', 'min:8', 'max:255', 'confirmed', Password::defaults()];
 
         $validator = Validator::make($data, [
             'nama_lengkap' => ['required', 'string', 'max:100'],
@@ -180,7 +182,7 @@ class KelolaAdminController extends Controller
         return AdminModel::insertAdmin([
             'nama_lengkap' => trim((string) $data['nama_lengkap']),
             'username' => trim((string) $data['username']),
-            'password_hash' => Hash::make((string) $data['password']),
+            'password_hash' => (string) $data['password'],
         ]);
     }
 
@@ -192,7 +194,7 @@ class KelolaAdminController extends Controller
         ];
 
         if (! empty($data['password'])) {
-            $payload['password_hash'] = Hash::make((string) $data['password']);
+            $payload['password_hash'] = (string) $data['password'];
         }
 
         return AdminModel::updateAdmin($idAdmin, $payload);

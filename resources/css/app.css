@@ -87,6 +87,14 @@ html.dark ::selection {
         color: #84E0CA;
     }
 
+    html.dark .text-teal-ok {
+        color: #5ED1B6;
+    }
+
+    html.dark .border-teal-ok\/30 {
+        border-color: rgb(94 209 182 / 0.35);
+    }
+
     html.dark .text-crimson {
         color: #F28B96;
     }

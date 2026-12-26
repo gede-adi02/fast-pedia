@@ -14,12 +14,18 @@
 
         <div>
             <label for="nama_kategori" class="block text-sm font-medium text-ink mb-1.5">Nama kategori</label>
-            <input type="text" id="nama_kategori" name="nama_kategori" value="{{ old('nama_kategori', $kategori->nama_kategori) }}" required maxlength="100" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            <input type="text" id="nama_kategori" name="nama_kategori" value="{{ old('nama_kategori', $kategori->nama_kategori) }}" required maxlength="100" aria-invalid="{{ $errors->has('nama_kategori') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('nama_kategori') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">
+            @error('nama_kategori')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div>
             <label for="deskripsi" class="block text-sm font-medium text-ink mb-1.5">Deskripsi (opsional)</label>
-            <textarea id="deskripsi" name="deskripsi" rows="4" class="w-full rounded-md border border-rule bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
+            <textarea id="deskripsi" name="deskripsi" rows="4" aria-invalid="{{ $errors->has('deskripsi') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('deskripsi') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
+            @error('deskripsi')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
         </div>
 
         <div class="pt-4 border-t border-rule flex items-center gap-3">

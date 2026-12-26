@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class RegistrasiController extends Controller
@@ -81,7 +82,7 @@ class RegistrasiController extends Controller
             'nama_lengkap' => ['required', 'string', 'max:100'],
             'username' => ['required', 'string', 'min:4', 'max:50', 'alpha_dash:ascii'],
             'email' => ['required', 'string', 'email', 'max:100'],
-            'password' => ['required', 'string', 'min:8', 'max:255', 'confirmed'],
+            'password' => ['required', 'string', 'min:8', 'max:255', 'confirmed', Password::defaults()],
         ]);
 
         $this->validationErrors = $validator->errors();
@@ -111,7 +112,7 @@ class RegistrasiController extends Controller
             'nama_lengkap' => trim((string) $data['nama_lengkap']),
             'username' => trim((string) $data['username']),
             'email' => strtolower(trim((string) $data['email'])),
-            'password_hash' => $this->hashPassword((string) $data['password']),
+            'password_hash' => (string) $data['password'],
         ]);
     }
 }

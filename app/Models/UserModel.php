@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
 class UserModel extends PenggunaModel
@@ -22,6 +23,13 @@ class UserModel extends PenggunaModel
         return static::query()
             ->orderBy('nama_lengkap')
             ->get();
+    }
+
+    public static function paginateUser(int $perPage = 15): LengthAwarePaginator
+    {
+        return static::query()
+            ->orderBy('nama_lengkap')
+            ->paginate($perPage);
     }
 
     public static function getUserById(int $id): ?static

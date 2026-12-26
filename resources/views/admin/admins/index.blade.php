@@ -50,7 +50,7 @@
                                     Ubah
                                 </a>
                                 @if ($isSelf)
-                                    <span class="text-graphite/60 cursor-not-allowed" title="Akun sendiri tidak dapat dihapus">Hapus</span>
+                                    <button type="button" disabled aria-disabled="true" class="text-graphite/60 cursor-not-allowed" title="Akun sendiri tidak dapat dihapus">Hapus</button>
                                 @else
                                     <form method="POST"
                                           action="{{ route('admin.admins.destroy', $admin->id_admin) }}"
@@ -71,6 +71,12 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($daftarAdmin->hasPages())
+            <div class="px-6 py-4 border-t border-rule">
+                {{ $daftarAdmin->links() }}
+            </div>
+        @endif
     @endif
 </div>
 @endsection

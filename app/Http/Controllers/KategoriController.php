@@ -23,8 +23,7 @@ class KategoriController extends Controller
 
     public function index(): View
     {
-        $daftarKategori = $this->getDaftarKategori();
-        $daftarKategori->loadCount('buku');
+        $daftarKategori = KategoriModel::paginateKategori(15);
 
         return view('admin.kategori.index', compact('daftarKategori'));
     }
@@ -67,7 +66,8 @@ class KategoriController extends Controller
 
         try {
             $berhasil = $this->tambahKategori($data);
-        } catch (QueryException) {
+        } catch (QueryException $exception) {
+            report($exception);
             $berhasil = false;
         }
 
@@ -134,7 +134,8 @@ class KategoriController extends Controller
 
         try {
             $berhasil = $this->ubahKategori($idKategori, $data);
-        } catch (QueryException) {
+        } catch (QueryException $exception) {
+            report($exception);
             $berhasil = false;
         }
 
@@ -167,7 +168,8 @@ class KategoriController extends Controller
 
         try {
             $berhasil = $this->hapusKategori($idKategori);
-        } catch (QueryException) {
+        } catch (QueryException $exception) {
+            report($exception);
             $berhasil = false;
         }
 
