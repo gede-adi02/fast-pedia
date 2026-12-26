@@ -22,7 +22,7 @@
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-paper text-ink antialiased">
+<body class="min-h-screen fast-canvas text-ink antialiased">
     @yield('body')
     @stack('scripts')
     <script>

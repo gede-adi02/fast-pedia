@@ -23,7 +23,42 @@
             </a>
         </div>
     @else
-        <div class="overflow-x-auto">
+        <div class="md:hidden divide-y divide-rule">
+            @foreach ($daftarBuku as $buku)
+                <div class="p-4 space-y-3">
+                    <div>
+                        <p class="font-medium text-ink leading-snug">{{ $buku->judul }}</p>
+                        <p class="mt-0.5 text-xs text-graphite">{{ $buku->penulis }} &middot; {{ $buku->penerbit }}</p>
+                        <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-graphite">
+                            <span class="inline-flex rounded px-2 py-0.5 bg-cobalt-tint text-cobalt font-medium">
+                                {{ $buku->kategori?->nama_kategori ?? 'Tanpa kategori' }}
+                            </span>
+                            <span class="tabular-nums">{{ $buku->tahun_terbit }}</span>
+                            <span class="tabular-nums">{{ $buku->ukuran_file_formatted }}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-rule/60">
+                        <a href="{{ route('admin.buku.edit', $buku->id_buku) }}" class="flex-1 text-center px-3 py-1.5 text-xs font-medium text-cobalt border border-rule rounded-md hover:bg-paper">
+                            Ubah
+                        </a>
+                        <form method="POST"
+                              action="{{ route('admin.buku.destroy', $buku->id_buku) }}"
+                              class="flex-1"
+                              data-confirm
+                              data-confirm-title="Hapus buku"
+                              data-confirm-message="Buku {{ $buku->judul }} beserta file PDF terkait akan dihapus permanen.">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="w-full px-3 py-1.5 text-xs font-medium text-crimson border border-crimson/30 rounded-md hover:bg-crimson-tint cursor-pointer">
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead class="bg-paper border-b border-rule text-graphite">
                     <tr>

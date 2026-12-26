@@ -23,7 +23,46 @@
             </a>
         </div>
     @else
-        <div class="overflow-x-auto">
+        <div class="md:hidden divide-y divide-rule">
+            @foreach ($daftarKategori as $kategori)
+                <div class="p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-medium text-ink">{{ $kategori->nama_kategori }}</p>
+                            <p class="mt-0.5 text-xs text-graphite line-clamp-2">{{ $kategori->deskripsi ?: 'Belum ada deskripsi.' }}</p>
+                        </div>
+                        <span class="shrink-0 inline-flex rounded px-2 py-0.5 text-xs font-medium bg-cobalt-tint text-cobalt tabular-nums">
+                            {{ $kategori->buku_count }} buku
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-rule/60">
+                        <a href="{{ route('admin.kategori.edit', $kategori->id_kategori) }}" class="flex-1 text-center px-3 py-1.5 text-xs font-medium text-cobalt border border-rule rounded-md hover:bg-paper">
+                            Ubah
+                        </a>
+                        @if ($kategori->buku_count > 0)
+                            <button type="button" disabled aria-disabled="true" class="flex-1 px-3 py-1.5 text-xs font-medium text-graphite/60 border border-rule rounded-md cursor-not-allowed" title="Kategori masih digunakan oleh data buku">
+                                Hapus
+                            </button>
+                        @else
+                            <form method="POST"
+                                  action="{{ route('admin.kategori.destroy', $kategori->id_kategori) }}"
+                                  class="flex-1"
+                                  data-confirm
+                                  data-confirm-title="Hapus kategori"
+                                  data-confirm-message="Kategori {{ $kategori->nama_kategori }} akan dihapus permanen.">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="w-full px-3 py-1.5 text-xs font-medium text-crimson border border-crimson/30 rounded-md hover:bg-crimson-tint cursor-pointer">
+                                    Hapus
+                                </button>
+                            </form>
+                        @endif
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead class="bg-paper border-b border-rule text-graphite">
                     <tr>

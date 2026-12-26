@@ -31,8 +31,23 @@
     </form>
 </div>
 
-<div class="mt-8 grid lg:grid-cols-12 gap-8 items-start">
-    <aside class="lg:col-span-3">
+<div class="mt-6 lg:mt-8 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+    <div class="lg:hidden -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
+        <nav class="flex items-center gap-2 pb-1 whitespace-nowrap" aria-label="Filter kategori mobile">
+            <a href="{{ route('user.katalog.index', array_filter(['q' => $kataKunci])) }}"
+               class="inline-flex shrink-0 px-3.5 py-1.5 text-sm rounded-full border {{ $idKategori === null ? 'border-cobalt bg-cobalt text-white font-medium' : 'border-rule bg-sheet text-graphite' }}">
+                Semua
+            </a>
+            @foreach ($daftarKategori as $kategori)
+                <a href="{{ route('user.katalog.index', array_filter(['kategori' => $kategori->id_kategori, 'q' => $kataKunci])) }}"
+                   class="inline-flex shrink-0 px-3.5 py-1.5 text-sm rounded-full border {{ $idKategori === (int) $kategori->id_kategori ? 'border-cobalt bg-cobalt text-white font-medium' : 'border-rule bg-sheet text-graphite' }}">
+                    {{ $kategori->nama_kategori }}
+                </a>
+            @endforeach
+        </nav>
+    </div>
+
+    <aside class="hidden lg:block lg:col-span-3">
         <div class="bg-sheet border border-rule rounded-lg p-4">
             <p class="px-2 pb-2 text-sm font-semibold text-ink border-b border-rule">Kategori</p>
             <nav class="mt-2 space-y-1" aria-label="Filter kategori">
@@ -65,7 +80,7 @@
                     <a href="{{ route('user.katalog.show', $buku->id_buku) }}" class="group flex flex-col h-full">
                         <x-book-plate :buku="$buku" />
                         <div class="mt-3 flex-1">
-                            <h2 class="text-base font-medium text-ink group-hover:text-cobalt leading-snug">
+                            <h2 class="text-base font-medium text-ink transition-colors duration-200 group-hover:text-cobalt leading-snug">
                                 {{ $buku->judul }}
                             </h2>
                             <p class="mt-1 text-sm text-graphite">{{ $buku->penulis }}</p>

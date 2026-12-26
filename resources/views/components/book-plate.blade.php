@@ -8,7 +8,7 @@
         'bg-[#3C5368]',
     ];
     $colorClass = $palette[((int) $buku->id_kategori) % count($palette)];
-    $paddingClass = $size === 'lg' ? 'p-8 min-h-80' : 'p-5 min-h-48';
+    $paddingClass = $size === 'lg' ? 'p-8 min-h-80' : 'p-5 min-h-48 transition-all duration-200 ease-out group-hover:-translate-y-1 group-hover:shadow-lg';
     $titleClass = $size === 'lg' ? 'text-2xl leading-snug' : 'text-lg leading-snug line-clamp-3';
 @endphp
 

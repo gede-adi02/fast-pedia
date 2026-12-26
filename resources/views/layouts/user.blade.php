@@ -5,7 +5,7 @@
     $userLogin = Auth::guard('user')->user();
 @endphp
 
-<div class="min-h-screen flex flex-col bg-paper">
+<div class="min-h-screen flex flex-col bg-transparent">
     <header class="bg-sheet border-b border-rule sticky top-0 z-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-8 min-w-0">

@@ -170,7 +170,7 @@ class BukuController extends Controller
             'penulis' => ['required', 'string', 'max:150'],
             'penerbit' => ['required', 'string', 'max:150'],
             'tahun_terbit' => ['required', 'integer', 'digits:4', 'min:1000', 'max:' . $maxYear],
-            'deskripsi' => ['nullable', 'string'],
+            'deskripsi' => ['nullable', 'string', 'max:2000'],
         ]);
 
         $this->dataErrors = $validator->errors();

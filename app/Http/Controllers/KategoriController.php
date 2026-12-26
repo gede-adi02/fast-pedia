@@ -46,7 +46,7 @@ class KategoriController extends Controller
 
         $deskripsiValidator = Validator::make(
             ['deskripsi' => $rawDeskripsi],
-            ['deskripsi' => ['nullable', 'string']]
+            ['deskripsi' => ['nullable', 'string', 'max:1000']]
         );
 
         if ($deskripsiValidator->fails()) {
@@ -114,7 +114,7 @@ class KategoriController extends Controller
 
         $deskripsiValidator = Validator::make(
             ['deskripsi' => $rawDeskripsi],
-            ['deskripsi' => ['nullable', 'string']]
+            ['deskripsi' => ['nullable', 'string', 'max:1000']]
         );
 
         if ($deskripsiValidator->fails()) {

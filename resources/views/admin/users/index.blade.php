@@ -23,7 +23,36 @@
             </a>
         </div>
     @else
-        <div class="overflow-x-auto">
+        <div class="md:hidden divide-y divide-rule">
+            @foreach ($daftarUser as $user)
+                <div class="p-4 space-y-3">
+                    <div class="min-w-0">
+                        <p class="font-medium text-ink truncate">{{ $user->nama_lengkap }}</p>
+                        <p class="mt-0.5 text-xs text-graphite truncate">{{ $user->username }}</p>
+                        <p class="mt-0.5 text-xs text-graphite truncate">{{ $user->email }}</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-2 border-t border-rule/60">
+                        <a href="{{ route('admin.users.edit', $user->id_user) }}" class="flex-1 text-center px-3 py-1.5 text-xs font-medium text-cobalt border border-rule rounded-md hover:bg-paper">
+                            Ubah
+                        </a>
+                        <form method="POST"
+                              action="{{ route('admin.users.destroy', $user->id_user) }}"
+                              class="flex-1"
+                              data-confirm
+                              data-confirm-title="Hapus akun user"
+                              data-confirm-message="Akun {{ $user->nama_lengkap }} ({{ $user->username }}) akan dihapus permanen.">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="w-full px-3 py-1.5 text-xs font-medium text-crimson border border-crimson/30 rounded-md hover:bg-crimson-tint cursor-pointer">
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead class="bg-paper border-b border-rule text-graphite">
                     <tr>

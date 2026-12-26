@@ -3,7 +3,7 @@
 @section('title', 'Beranda')
 
 @section('content')
-<section class="bg-sheet border border-rule rounded-lg p-6 sm:p-10">
+<section class="bg-sheet border border-rule rounded-lg p-5 sm:p-10">
     <div class="max-w-2xl">
         <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
             Cari referensi akademik Fakultas Sains dan Teknologi
@@ -46,7 +46,7 @@
                 <a href="{{ route('user.katalog.show', $buku->id_buku) }}" class="group flex flex-col h-full">
                     <x-book-plate :buku="$buku" />
                     <div class="mt-3 flex-1">
-                        <h3 class="text-base font-medium text-ink group-hover:text-cobalt leading-snug">
+                        <h3 class="text-base font-medium text-ink transition-colors duration-200 group-hover:text-cobalt leading-snug">
                             {{ $buku->judul }}
                         </h3>
                         <p class="mt-1 text-sm text-graphite">{{ $buku->penulis }}</p>

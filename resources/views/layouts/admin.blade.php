@@ -12,7 +12,7 @@
     ];
 @endphp
 
-<div class="min-h-screen flex bg-paper">
+<div class="min-h-screen flex bg-transparent">
     <div id="admin-backdrop" class="fixed inset-0 bg-ink/40 dark:bg-black/65 z-30 hidden lg:hidden" aria-hidden="true"></div>
 
     <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-60 bg-sheet border-r border-rule flex flex-col transform -translate-x-full transition-transform duration-150 lg:static lg:translate-x-0">
@@ -55,7 +55,7 @@
     </aside>
 
     <div class="flex-1 min-w-0 flex flex-col">
-        <header class="h-16 bg-sheet border-b border-rule px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <header class="sticky top-0 z-20 h-16 bg-sheet border-b border-rule px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0">
                 <button type="button" id="admin-sidebar-open" class="lg:hidden p-2 -ml-2 text-graphite hover:text-ink rounded-md" aria-label="Buka menu" aria-expanded="false" aria-controls="admin-sidebar">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -84,7 +84,7 @@
     </div>
 </div>
 
-<dialog id="confirm-delete-dialog" class="m-auto w-full max-w-md p-0 rounded-lg border border-rule bg-sheet text-ink backdrop:bg-ink/40 dark:backdrop:bg-black/70">
+<dialog id="confirm-delete-dialog" class="m-auto w-[calc(100%-2rem)] max-w-md p-0 rounded-lg border border-rule bg-sheet text-ink backdrop:bg-ink/40 dark:backdrop:bg-black/70">
     <div class="p-6">
         <h2 id="confirm-delete-title" class="text-base font-semibold text-ink">Konfirmasi hapus</h2>
         <p id="confirm-delete-message" class="mt-2 text-sm leading-relaxed text-graphite">

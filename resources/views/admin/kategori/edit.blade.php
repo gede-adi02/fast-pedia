@@ -22,7 +22,8 @@
 
         <div>
             <label for="deskripsi" class="block text-sm font-medium text-ink mb-1.5">Deskripsi (opsional)</label>
-            <textarea id="deskripsi" name="deskripsi" rows="4" aria-invalid="{{ $errors->has('deskripsi') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('deskripsi') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
+            <textarea id="deskripsi" name="deskripsi" rows="4" maxlength="1000" aria-invalid="{{ $errors->has('deskripsi') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('deskripsi') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi', $kategori->deskripsi) }}</textarea>
+            <p class="mt-1 text-xs text-graphite">Maksimal 1000 karakter.</p>
             @error('deskripsi')
                 <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
             @enderror

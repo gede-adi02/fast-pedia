@@ -3,7 +3,7 @@
 @section('title', '403 - Akses Ditolak')
 
 @section('body')
-<main class="min-h-screen bg-paper flex items-center justify-center px-6 py-12">
+<main class="min-h-screen bg-transparent flex items-center justify-center px-6 py-12">
     <div class="w-full max-w-md bg-sheet border border-rule rounded-lg p-8 text-center">
         <p class="text-sm font-medium text-crimson tabular-nums">403</p>
         <h1 class="mt-2 font-serif text-2xl font-medium text-ink">Akses ditolak</h1>

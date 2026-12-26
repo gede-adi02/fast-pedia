@@ -56,7 +56,7 @@
 
             <div>
                 <label for="tahun_terbit" class="block text-sm font-medium text-ink mb-1.5">Tahun terbit</label>
-                <input type="number" id="tahun_terbit" name="tahun_terbit" value="{{ old('tahun_terbit', $buku->tahun_terbit) }}" required min="1000" max="{{ (int) date('Y') + 1 }}" aria-invalid="{{ $errors->has('tahun_terbit') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('tahun_terbit') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink tabular-nums focus:border-cobalt focus:outline-none">
+                <input type="number" id="tahun_terbit" name="tahun_terbit" value="{{ old('tahun_terbit', $buku->tahun_terbit) }}" required min="1000" max="{{ (int) date('Y') + 1 }}" step="1" maxlength="4" inputmode="numeric" oninput="if (this.value.length > 4) this.value = this.value.slice(0, 4);" aria-invalid="{{ $errors->has('tahun_terbit') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('tahun_terbit') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink tabular-nums focus:border-cobalt focus:outline-none">
                 @error('tahun_terbit')
                     <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
                 @enderror
@@ -65,7 +65,8 @@
 
         <div>
             <label for="deskripsi" class="block text-sm font-medium text-ink mb-1.5">Deskripsi (opsional)</label>
-            <textarea id="deskripsi" name="deskripsi" rows="4" aria-invalid="{{ $errors->has('deskripsi') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('deskripsi') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi', $buku->deskripsi) }}</textarea>
+            <textarea id="deskripsi" name="deskripsi" rows="4" maxlength="2000" aria-invalid="{{ $errors->has('deskripsi') ? 'true' : 'false' }}" class="w-full rounded-md border {{ $errors->has('deskripsi') ? 'border-crimson' : 'border-rule' }} bg-sheet px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none">{{ old('deskripsi', $buku->deskripsi) }}</textarea>
+            <p class="mt-1 text-xs text-graphite">Maksimal 2000 karakter.</p>
             @error('deskripsi')
                 <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
             @enderror

@@ -9,7 +9,7 @@
     </a>
 </div>
 
-<article class="bg-sheet border border-rule rounded-lg p-6 sm:p-10">
+<article class="bg-sheet border border-rule rounded-lg p-5 sm:p-10">
     <div class="grid md:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div class="md:col-span-4 space-y-4">
             <x-book-plate :buku="$buku" size="lg" />
