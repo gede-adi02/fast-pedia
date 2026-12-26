@@ -79,6 +79,20 @@
         </div>
 
         <div>
+            <label for="cover_gambar" class="block text-sm font-medium text-ink mb-1.5">Gambar cover (opsional)</label>
+            <input type="file"
+                   id="cover_gambar"
+                   name="cover_gambar"
+                   accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                   aria-invalid="{{ $errors->has('cover_gambar') ? 'true' : 'false' }}"
+                   class="block w-full text-sm text-graphite file:mr-4 file:rounded-md file:border file:border-rule file:bg-paper file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-cobalt-tint cursor-pointer">
+            @error('cover_gambar')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
+            <p class="mt-1.5 text-xs text-graphite">Format JPG, PNG, atau WebP, ukuran maksimal 2 MB. Kosongkan jika tidak menggunakan cover.</p>
+        </div>
+
+        <div>
             <label for="file_dokumen" class="block text-sm font-medium text-ink mb-1.5">Dokumen PDF</label>
             <input type="file"
                    id="file_dokumen"

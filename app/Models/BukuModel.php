@@ -27,6 +27,7 @@ class BukuModel extends Model
         'tahun_terbit',
         'deskripsi',
         'file_dokumen',
+        'cover_gambar',
         'ukuran_file',
     ];
 

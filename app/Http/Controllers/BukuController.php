@@ -23,10 +23,16 @@ class BukuController extends Controller
 
     private MessageBag $fileErrors;
 
+    private MessageBag $coverErrors;
+
+    private readonly FileStorage $coverStorage;
+
     public function __construct(private readonly FileStorage $fileStorage)
     {
         $this->dataErrors = new MessageBag();
         $this->fileErrors = new MessageBag();
+        $this->coverErrors = new MessageBag();
+        $this->coverStorage = new FileStorage('cover', 'public');
     }
 
     public function index(): View
@@ -48,14 +54,18 @@ class BukuController extends Controller
         $data = $this->extractPayload($request);
         $rawFile = $request->file('file_dokumen');
         $file = $rawFile instanceof UploadedFile ? $rawFile : null;
+        $rawCover = $request->file('cover_gambar');
+        $cover = $rawCover instanceof UploadedFile ? $rawCover : null;
 
         $dataValid = $this->validasiDataBuku($data);
         $fileValid = $this->validasiFileDokumen($file);
+        $coverValid = $cover === null ? true : $this->validasiCoverGambar($cover);
 
-        if (! $dataValid || ! $fileValid) {
+        if (! $dataValid || ! $fileValid || ! $coverValid) {
             $errors = new MessageBag();
             $errors->merge($this->dataErrors);
             $errors->merge($this->fileErrors);
+            $errors->merge($this->coverErrors);
 
             return back()
                 ->withErrors($errors)
@@ -64,7 +74,7 @@ class BukuController extends Controller
 
         $data['id_admin'] = Auth::guard('admin')->id();
 
-        if (! $this->tambahBuku($data, $file)) {
+        if (! $this->tambahBuku($data, $file, $cover)) {
             return back()
                 ->withInput()
                 ->with('error', 'Gagal menyimpan data buku atau file dokumen.');
@@ -116,21 +126,26 @@ class BukuController extends Controller
         $data = $this->extractPayload($request);
         $rawFile = $request->file('file_dokumen');
         $file = $rawFile instanceof UploadedFile ? $rawFile : null;
+        $rawCover = $request->file('cover_gambar');
+        $cover = $rawCover instanceof UploadedFile ? $rawCover : null;
+        $hapusCover = $request->boolean('hapus_cover');
 
         $dataValid = $this->validasiDataBuku($data);
         $fileValid = $file === null ? true : $this->validasiFileDokumen($file);
+        $coverValid = $cover === null ? true : $this->validasiCoverGambar($cover);
 
-        if (! $dataValid || ! $fileValid) {
+        if (! $dataValid || ! $fileValid || ! $coverValid) {
             $errors = new MessageBag();
             $errors->merge($this->dataErrors);
             $errors->merge($this->fileErrors);
+            $errors->merge($this->coverErrors);
 
             return back()
                 ->withErrors($errors)
                 ->withInput();
         }
 
-        if (! $this->ubahBuku($idBuku, $data, $file, $buku)) {
+        if (! $this->ubahBuku($idBuku, $data, $file, $buku, $cover, $hapusCover)) {
             return back()
                 ->withInput()
                 ->with('error', 'Gagal memperbarui data buku.');
@@ -190,7 +205,19 @@ class BukuController extends Controller
         return ! $validator->fails();
     }
 
-    public function tambahBuku(array $data, UploadedFile $file): bool
+    public function validasiCoverGambar(?UploadedFile $file): bool
+    {
+        $validator = Validator::make(
+            ['cover_gambar' => $file],
+            ['cover_gambar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048']]
+        );
+
+        $this->coverErrors = $validator->errors();
+
+        return ! $validator->fails();
+    }
+
+    public function tambahBuku(array $data, UploadedFile $file, ?UploadedFile $cover = null): bool
     {
         $fileSize = $file->getSize();
 
@@ -206,6 +233,19 @@ class BukuController extends Controller
             return false;
         }
 
+        $pathCover = null;
+
+        if ($cover !== null) {
+            try {
+                $pathCover = $this->coverStorage->simpanFile($cover);
+            } catch (Throwable $exception) {
+                report($exception);
+                $this->fileStorage->hapusFile($pathFile);
+
+                return false;
+            }
+        }
+
         $payload = [
             'id_kategori' => (int) $data['id_kategori'],
             'id_admin' => isset($data['id_admin']) ? (int) $data['id_admin'] : null,
@@ -215,6 +255,7 @@ class BukuController extends Controller
             'tahun_terbit' => (int) $data['tahun_terbit'],
             'deskripsi' => $data['deskripsi'] ?? null,
             'file_dokumen' => $pathFile,
+            'cover_gambar' => $pathCover,
             'ukuran_file' => (int) $fileSize,
         ];
 
@@ -223,12 +264,18 @@ class BukuController extends Controller
         } catch (Throwable $exception) {
             report($exception);
             $this->fileStorage->hapusFile($pathFile);
+            if ($pathCover !== null) {
+                $this->coverStorage->hapusFile($pathCover);
+            }
 
             return false;
         }
 
         if (! $inserted) {
             $this->fileStorage->hapusFile($pathFile);
+            if ($pathCover !== null) {
+                $this->coverStorage->hapusFile($pathCover);
+            }
 
             return false;
         }
@@ -246,8 +293,14 @@ class BukuController extends Controller
         return BukuModel::getBukuById($idBuku);
     }
 
-    public function ubahBuku(int $idBuku, array $data, ?UploadedFile $file = null, ?BukuModel $buku = null): bool
-    {
+    public function ubahBuku(
+        int $idBuku,
+        array $data,
+        ?UploadedFile $file = null,
+        ?BukuModel $buku = null,
+        ?UploadedFile $cover = null,
+        bool $hapusCover = false
+    ): bool {
         $buku ??= BukuModel::query()->find($idBuku);
 
         if ($buku === null) {
@@ -265,6 +318,8 @@ class BukuController extends Controller
 
         $pathLama = null;
         $pathBaru = null;
+        $coverLama = null;
+        $coverBaru = null;
 
         if ($file !== null) {
             $fileSize = $file->getSize();
@@ -287,12 +342,35 @@ class BukuController extends Controller
             $payload['ukuran_file'] = (int) $fileSize;
         }
 
+        if ($cover !== null) {
+            $coverLama = $buku->cover_gambar;
+
+            try {
+                $coverBaru = $this->coverStorage->simpanFile($cover);
+            } catch (Throwable $exception) {
+                report($exception);
+                if ($pathBaru !== null) {
+                    $this->fileStorage->hapusFile($pathBaru);
+                }
+
+                return false;
+            }
+
+            $payload['cover_gambar'] = $coverBaru;
+        } elseif ($hapusCover && $buku->cover_gambar !== null) {
+            $coverLama = $buku->cover_gambar;
+            $payload['cover_gambar'] = null;
+        }
+
         try {
             $updated = DB::transaction(fn (): bool => BukuModel::updateBuku($idBuku, $payload));
         } catch (Throwable $exception) {
             report($exception);
             if ($pathBaru !== null) {
                 $this->fileStorage->hapusFile($pathBaru);
+            }
+            if ($coverBaru !== null) {
+                $this->coverStorage->hapusFile($coverBaru);
             }
 
             return false;
@@ -302,6 +380,9 @@ class BukuController extends Controller
             if ($pathBaru !== null) {
                 $this->fileStorage->hapusFile($pathBaru);
             }
+            if ($coverBaru !== null) {
+                $this->coverStorage->hapusFile($coverBaru);
+            }
 
             return false;
         }
@@ -310,12 +391,18 @@ class BukuController extends Controller
             $this->fileStorage->hapusFile($pathLama);
         }
 
+        if ($coverLama !== null && $coverLama !== $coverBaru) {
+            $this->coverStorage->hapusFile($coverLama);
+        }
+
         return true;
     }
 
     public function hapusBuku(int $idBuku): bool
     {
-        $pathFile = BukuModel::getLokasiFile($idBuku);
+        $buku = BukuModel::query()->select(['id_buku', 'file_dokumen', 'cover_gambar'])->find($idBuku);
+        $pathFile = $buku?->file_dokumen;
+        $pathCover = $buku?->cover_gambar;
 
         try {
             $deleted = DB::transaction(fn (): bool => BukuModel::deleteBuku($idBuku));
@@ -331,6 +418,10 @@ class BukuController extends Controller
 
         if ($pathFile !== null) {
             $this->fileStorage->hapusFile($pathFile);
+        }
+
+        if ($pathCover !== null) {
+            $this->coverStorage->hapusFile($pathCover);
         }
 
         return true;

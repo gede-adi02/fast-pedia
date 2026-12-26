@@ -73,6 +73,34 @@
         </div>
 
         <div>
+            <label for="cover_gambar" class="block text-sm font-medium text-ink mb-1.5">Gambar cover (opsional)</label>
+            @if (! empty($buku->cover_gambar))
+                <div class="mb-3 flex flex-wrap items-center gap-4 rounded-md border border-rule bg-paper p-3">
+                    <img src="{{ Storage::disk('public')->url($buku->cover_gambar) }}"
+                         alt="Cover {{ $buku->judul }}"
+                         class="h-24 w-18 rounded border border-rule object-cover shrink-0">
+                    <div class="space-y-1.5 text-xs text-graphite">
+                        <p class="font-medium text-ink">Cover saat ini terpasang</p>
+                        <label class="inline-flex items-center gap-2 cursor-pointer text-crimson">
+                            <input type="checkbox" name="hapus_cover" value="1" class="rounded border-rule">
+                            <span>Hapus gambar cover saat ini</span>
+                        </label>
+                    </div>
+                </div>
+            @endif
+            <input type="file"
+                   id="cover_gambar"
+                   name="cover_gambar"
+                   accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                   aria-invalid="{{ $errors->has('cover_gambar') ? 'true' : 'false' }}"
+                   class="block w-full text-sm text-graphite file:mr-4 file:rounded-md file:border file:border-rule file:bg-paper file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-cobalt-tint cursor-pointer">
+            @error('cover_gambar')
+                <p class="mt-1 text-xs text-crimson">{{ $message }}</p>
+            @enderror
+            <p class="mt-1.5 text-xs text-graphite">Format JPG, PNG, atau WebP, ukuran maksimal 2 MB. Kosongkan jika tidak ingin mengganti cover.</p>
+        </div>
+
+        <div>
             <label for="file_dokumen" class="block text-sm font-medium text-ink mb-1.5">Ganti dokumen PDF (opsional)</label>
             <div class="mb-2.5 rounded-md border border-rule bg-paper px-3.5 py-2.5 text-xs text-graphite flex flex-wrap items-center justify-between gap-2">
                 <span class="truncate">File saat ini: {{ basename($buku->file_dokumen) }}</span>

@@ -7,6 +7,7 @@ return [
     'email' => 'Kolom :attribute harus berupa alamat email yang valid.',
     'exists' => 'Pilihan :attribute tidak valid.',
     'file' => 'Kolom :attribute harus berupa file.',
+    'image' => 'Kolom :attribute harus berupa gambar.',
     'integer' => 'Kolom :attribute harus berupa bilangan bulat.',
     'max' => [
         'file' => 'Ukuran :attribute tidak boleh lebih dari :max KB.',
@@ -46,6 +47,7 @@ return [
         'penerbit' => 'penerbit',
         'tahun_terbit' => 'tahun terbit',
         'deskripsi' => 'deskripsi',
+        'cover_gambar' => 'gambar cover',
         'file_dokumen' => 'dokumen PDF',
     ],
 ];
